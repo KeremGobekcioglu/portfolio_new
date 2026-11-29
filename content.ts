@@ -149,6 +149,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Museumly",
+    summary:
+      "Reels-style art discovery app for Android on museum open-access APIs, with its own Spring Boot backend. In active development.",
+    description:
+      "A native Android app for wandering through museum collections: a vertical, reels-style feed of public-domain (CC0) works from the Metropolitan Museum of Art and the Cleveland Museum of Art, each hung in a frame with a lamp and a wall label, so it feels like walking through a gallery rather than scrolling search results. Users can browse by section, travel through eras on a timeline, zoom into a work, and save favorites. Alongside the app I'm building its backend in Spring Boot, mainly to learn backend properly: it handles sign-in and now serves the Met's collection from my own database.",
+    highlights: [
+      "Multi-module build (app, presentation, domain, data) with Gradle convention plugins. The domain module is pure Kotlin and never sees Android; the presentation module never sees a DTO or a DAO.",
+      "Two museum APIs with opposite shapes (the Met returns IDs and needs one call per object; Cleveland pages with skip/limit) sit behind one ArtworkProvider interface, multibound with Hilt, so adding a museum is a single binding.",
+      "Room-backed paging with per-source cursors, one transaction per page, and a status that separates a failed fetch from a finished collection, so a network error can never mark a source as permanently exhausted.",
+      "Spring Boot backend (Java 21, PostgreSQL, Flyway) on a Linux VPS: Google sign-in that issues the backend's own JWTs through Spring Security, a crawler that imports the Met's collection into Postgres, and GitHub Actions running unit and integration tests before every automatic deploy.",
+      "Android CI runs the JVM test suite (JUnit, Robolectric, MockK, Turbine) on every push, and a manual workflow ships debug builds to testers through Firebase App Distribution.",
+    ],
+    note: "The first museum I tried, the Art Institute of Chicago, rendered only black boxes. Its JSON API worked fine, but its image CDN sits behind Cloudflare bot protection that fingerprints the TLS handshake, so no header change could get OkHttp through. Since then, every new provider starts with curling a single image URL before any code gets written.",
+    stack: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Hilt",
+      "Room",
+      "DataStore",
+      "Retrofit",
+      "Coroutines/Flow",
+      "Coil",
+      "Credential Manager",
+      "Java 21",
+      "Spring Boot",
+      "Spring Security (JWT)",
+      "PostgreSQL",
+      "Flyway",
+      "Docker",
+      "GitHub Actions",
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/KeremGobekcioglu/museumly" }],
+  },
+  {
     title: "Agentic Sprint Planner",
     summary:
       "Multi-agent AI pipeline that turns raw epics into an assigned sprint board, built to learn backend and multi-agent system design.",
